@@ -94,6 +94,24 @@ std::set<std::string> boggle(const std::set<std::string>& dict, const std::set<s
 bool boggleHelper(const std::set<std::string>& dict, const std::set<std::string>& prefix, const std::vector<std::vector<char> >& board, 
 								   std::string word, std::set<std::string>& result, unsigned int r, unsigned int c, int dr, int dc)
 {
-//add your solution here!
+	if (c >= board.size() || r >= board[0].size()) {
+		return false;
+	}
+	word += board[r][c];
+	bool word_works_as_is = false;
+	bool check = false;
+	if (dict.find(word) != dict.end()) {
+		word_works_as_is = true;
+	}
+	if (prefix.find(word) != prefix.end()) {
+		check = boggleHelper(dict, prefix, board, word, result, r + dr, c + dc, dr, dc);
+	}
+	if (word_works_as_is && !check) {
+		result.insert(word);
+		return true;
+	}
+	else {
+		return word_works_as_is || check;
+	}
 
 }
